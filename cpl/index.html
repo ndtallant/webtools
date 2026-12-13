@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0c2036" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+  />
+  <title>CPL Card Viewer</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%238fe3cc' d='M4 5 22 13Q32 10 42 13L60 5 57 36Q54 52 32 60 10 52 7 36Z'/%3E%3Cpath fill='%23246273' d='M7 32Q23 36 32 60 7 52 7 32M57 32Q41 36 32 60 57 52 57 32'/%3E%3Cg fill='%23fff9e9'%3E%3Ccircle cx='20' cy='27' r='13'/%3E%3Ccircle cx='44' cy='27' r='13'/%3E%3C/g%3E%3Cg fill='%230c2036'%3E%3Ccircle cx='22' cy='27' r='7'/%3E%3Ccircle cx='42' cy='27' r='7'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3Ccircle cx='44' cy='24' r='2'/%3E%3C/g%3E%3Cpath fill='%23ffb44b' d='M26 36H38L32 45Z'/%3E%3C/svg%3E"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at top, #193f54, transparent 70%), #0c2036;
+      color: #f6f7ec;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(94vw, 550px);
+      padding: 24px 0;
+      text-align: center;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font:
+        700 32px Georgia,
+        serif;
+      margin: 0;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: clamp(18px, 5vw, 23px);
+      margin: 0 0 18px;
+    }
+    section {
+      background: #153149;
+      border: 1px solid #37566a;
+      border-radius: 24px;
+      padding: 24px 12px 14px;
+      box-shadow: 0 20px 50px #00102055;
+    }
+    form {
+      padding: 0 10px 8px;
+      text-align: left;
+    }
+    label {
+      font-weight: 600;
+    }
+    input,
+    button {
+      font: inherit;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px;
+      width: 100%;
+    }
+    input {
+      margin: 10px 0 14px;
+      color: #102237;
+      background: white;
+      font:
+        21px ui-monospace,
+        monospace;
+      letter-spacing: 0.06em;
+    }
+    button {
+      background: #8fe3cc;
+      color: #092539;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover {
+      filter: brightness(1.08);
+    }
+    :focus-visible {
+      outline: 3px solid #ffbd63;
+      outline-offset: 3px;
+    }
+    p {
+      color: #c0d3df;
+      margin: 14px auto;
+      max-width: 42ch;
+      font-size: 15px;
+    }
+    #warning {
+      color: #ffd18b;
+      margin-top: 0;
+    }
+    #paper {
+      border-radius: 14px;
+      background: white;
+      color: black;
+      padding: 20px 0 12px;
+      forced-color-adjust: none;
+    }
+    #bars {
+      display: block;
+      width: 100%;
+      height: clamp(90px, 28vw, 144px);
+    }
+    #digits {
+      font:
+        600 clamp(17px, 5vw, 24px) ui-monospace,
+        monospace;
+      letter-spacing: 0.08em;
+      margin-top: 10px;
+      white-space: pre;
+    }
+    #edit {
+      background: none;
+      color: #8fe3cc;
+      width: auto;
+      padding: 12px 18px 0;
+    }
+    footer {
+      font-size: 13px;
+      color: #a7becd;
+      margin: 24px auto 0;
+      max-width: 45ch;
+    }
+    @media (max-height: 500px) {
+      main {
+        padding: 8px 0;
+      }
+      header {
+        margin-bottom: 8px;
+      }
+      section {
+        padding-top: 10px;
+      }
+      h2 {
+        margin-bottom: 8px;
+      }
+      #bars {
+        height: 95px;
+      }
+    }
+  </style>
+  <main>
+    <header></header>
+    <section>
+      <form id="entry" hidden>
+        <label for="number">Library card number</label>
+        <input
+          id="number"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="12 digits"
+          aria-describedby="warning"
+          required
+        />
+        <p id="warning" role="alert"></p>
+        <button>Show my barcode</button>
+      </form>
+      <div id="card" hidden>
+        <div id="paper">
+          <svg
+            id="bars"
+            viewBox="0 0 247 100"
+            preserveAspectRatio="none"
+            shape-rendering="crispEdges"
+            role="img"
+            aria-label="Code 39 barcode"
+          >
+            <path id="ink" fill="black" />
+          </svg>
+          <div id="digits"></div>
+        </div>
+        <button id="edit">Change number</button>
+      </div>
+      <noscript>Enable JavaScript to generate your barcode.</noscript>
+    </section>
+    <p id="hint"></p>
+    <footer>
+      Unofficial card viewer · Generated on this device.<br />Your number is
+      visible in the link, browser history and any synced bookmarks. Keep your
+      link private.
+    </footer>
+  </main>
+  <script>
+    "use strict";
+    function encode39(value) {
+      const masks = [
+        0x034, 0x121, 0x061, 0x160, 0x031, 0x130, 0x070, 0x025, 0x124, 0x064,
+      ];
+      const guard = 0x094;
+      let x = 12,
+        path = "";
+      for (const mask of [
+        guard,
+        ...Array.from(value, (d) => masks[Number(d)]),
+        guard,
+      ]) {
+        for (let bit = 8; bit >= 0; bit--) {
+          const width = mask & (1 << bit) ? 3 : 1;
+          if (bit % 2 === 0)
+            path += "M" + x + " 0h" + width + "v100h-" + width + "Z";
+          x += width;
+        }
+        x++; // narrow space between symbols
+      }
+      return path;
+    }
+    const el = (id) => document.getElementById(id);
+    const valid = (value) => /^\d{12}$/.test(value);
+    function render() {
+      let value = location.hash.slice(1);
+      try {
+        value = decodeURIComponent(value).replace(/\s/g, "");
+      } catch {
+        value = "?";
+      }
+      const ok = valid(value);
+      el("entry").hidden = ok;
+      el("card").hidden = !ok;
+      el("warning").textContent =
+        !ok && value ? "Invalid link. Enter all 12 digits below." : "";
+      el("ink").setAttribute("d", ok ? encode39(value) : "");
+      el("digits").textContent = ok ? value.match(/.{4}/g).join("  ") : "";
+      el("number").value = "";
+      el("hint").textContent = ok
+        ? "Bookmark this page to open your barcode directly next time."
+        : "Use the number printed below your barcode.";
+    }
+    el("entry").onsubmit = (event) => {
+      event.preventDefault();
+      const value = el("number").value.replace(/\s/g, "");
+      if (!valid(value)) {
+        el("warning").textContent = "Enter exactly 12 digits. Spaces are fine.";
+        el("number").focus();
+        return;
+      }
+      location.replace("#" + value);
+    };
+    el("edit").onclick = () => {
+      location.replace("#");
+    };
+    window.addEventListener("hashchange", render);
+    window.addEventListener("pageshow", render);
+    render();
+  </script>
+</html>
