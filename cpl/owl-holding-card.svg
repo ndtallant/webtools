@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="350" viewBox="30 50 340 350">
+  <title>Owl holding a library barcode card</title>
+  <!-- Adapted from Chicago Public Library's profile artwork:
+       https://pbs.twimg.com/profile_images/2123867234237874176/3IbdXl5c_400x400.jpg -->
+  <!-- The white outline belongs to the owl; the background is transparent. -->
+  <g stroke="white" stroke-width="7" stroke-linejoin="round">
+    <path fill="#ed6940" d="M98 118V60q30 0 53 26zm197 0V60q-30 0-53 26z"/>
+    <path fill="#9bbd38" d="M197 59c-72 0-131 58-131 131 0 34 11 60 27 79-24 9-41 31-43 59l-3 20q-17 29-5 54h311q12-26-6-54l-3-20q-3-43-42-59 26-36 26-79c0-73-59-131-131-131z"/>
+  </g>
+  <path fill="white" d="M66 190c0-36 30-63 67-63 35 0 64 28 64 63 0-35 29-63 63-63 37 0 68 27 68 63q0 51-32 86l-99 28-99-28q-32-35-32-86z"/>
+  <g fill="#2774ac">
+    <circle cx="133.5" cy="190" r="32"/>
+    <circle cx="260" cy="190" r="32"/>
+    <path d="M197 190h63q-51 1-63 62z"/>
+    <path d="M109 263q-52 1-55 58l-3 28 36 27q30 17 58-15zm176 0q52 1 56 58l3 28-36 27q-30 17-58-15z"/>
+  </g>
+  <!-- A flat card replaces the open book so the live barcode stays undistorted. -->
+  <rect x="74" y="261" width="246" height="124" rx="9" fill="white" stroke="black" stroke-width="2"/>
+  <path fill="#2774ac" d="M54 322q9-8 21-2l11 6q6 4 1 10l-13 17-20-5zm287 0q-9-8-21-2l-11 6q-6 4-1 10l13 17 20-5z"/>
+</svg>
